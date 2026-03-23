@@ -1,0 +1,31 @@
+{
+  "llm": {
+    "provider": "anthropic",
+    "model": "claude-3-5-sonnet-20241022",
+    "temperature": 0.3,
+    "maxTokens": 2048,
+    "endpoint": null
+  },
+  "api": {
+    "apiKey": "YOUR_API_KEY_HERE",
+    "auth": {
+      "enable": false,
+      "key": null
+    }
+  },
+  "service": {
+    "concurrency": 3,
+    "maxRetries": 2,
+    "timeout": 60000
+  },
+  "processing": {
+    "anonymize": true,
+    "batchSize": 10,
+    "enableCache": false
+  },
+  "output": {
+    "format": "markdown",
+    "includeStats": false,
+    "includeRaw": false
+  }
+}

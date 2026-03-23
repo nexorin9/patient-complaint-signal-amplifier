@@ -1,0 +1,35 @@
+{
+  "env": {
+    "node": true,
+    "es2021": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-console": "off",
+    "semi": ["error", "always"],
+    "quotes": ["warn", "single"],
+    "no-mixed-spaces-and-tabs": "error",
+    "no-trailing-spaces": "warn",
+    "eol-last": ["warn", "unix"],
+    "space-before-blocks": ["warn", "always"],
+    "space-infix-ops": "warn",
+    "key-spacing": ["warn", {
+      "beforeColon": false,
+      "afterColon": true
+    }]
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "logs/",
+    "data/",
+    "coverage/",
+    "dist/",
+    "build/",
+    ".cache/"
+  ]
+}

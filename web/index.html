@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>患者投诉信号增强器</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .tab-nav {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .tab-btn {
+      padding: 12px 30px;
+      border: none;
+      background: none;
+      font-size: 16px;
+      cursor: pointer;
+      color: #666;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn:hover {
+      color: #667eea;
+    }
+
+    .tab-btn.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+      font-weight: 600;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      resize: vertical;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .file-input {
+      width: 100%;
+      padding: 10px;
+      border: 2px dashed #e0e0e0;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .file-input:hover {
+      border-color: #667eea;
+      background: #f5f5f5;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #666;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .loading.active {
+      display: block;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e0e0e0;
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .result.active {
+      display: block;
+    }
+
+    .result-item {
+      margin-bottom: 20px;
+    }
+
+    .result-item h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .result-item p {
+      color: #333;
+      line-height: 1.8;
+    }
+
+    .result-item ul {
+      margin-left: 20px;
+      color: #555;
+    }
+
+    .result-item li {
+      margin-bottom: 5px;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .score-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .score-text {
+      flex: 1;
+    }
+
+    .score-text strong {
+      font-size: 24px;
+      color: #333;
+    }
+
+    .error {
+      background: #fee;
+      border: 1px solid #fcc;
+      color: #c33;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .error.active {
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+
+    .example {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #666;
+      border-left: 4px solid #667eea;
+    }
+
+    .api-config {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .api-config input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 8px;
+      background: #667eea;
+      color: white;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>投诉信号增强器</h1>
+      <p>LLM 驱动的患者投诉分析工具</p>
+    </div>
+
+    <div class="content">
+      <div class="api-config">
+        <label>API 配置</label>
+        <input type="password" id="apiKey" placeholder="输入 API Key (Anthropic 或 OpenAI)">
+        <small>密钥仅在浏览器内存中使用，不会发送到服务器</small>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="single">单条投诉</button>
+        <button class="tab-btn" data-tab="batch">批量分析</button>
+      </div>
+
+      <!-- 单条投诉标签页 -->
+      <div class="tab-content active" id="single-tab">
+        <div class="input-group">
+          <label for="complaintInput">投诉内容</label>
+          <textarea id="complaintInput" placeholder="请输入患者投诉内容..."></textarea>
+          <div class="example">
+            <strong>示例：</strong>挂号排队时间太长，等了1个小时，孩子发烧等不及了
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="analyzeBtn">分析投诉</button>
+          <button class="btn btn-secondary" id="clearBtn">清空</button>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>正在分析投诉...</p>
+        </div>
+
+        <div class="error" id="errorMsg"></div>
+
+        <div class="result" id="result">
+          <div class="result-item">
+            <h3>真实意图</h3>
+            <p id="intentResult"></p>
+          </div>
+
+          <div class="result-item">
+            <h3>服务触点</h3>
+            <ul id="touchpointsResult"></ul>
+          </div>
+
+          <div class="result-item">
+            <h3>问题分类</h3>
+            <p><span class="tag" id="primaryType"></span></p>
+            <small id="secondaryTypes"></small>
+          </div>
+
+          <div class="result-item">
+            <h3>可执行改进项</h3>
+            <ul id="actionableItemsResult"></ul>
+          </div>
+
+          <div class="result-item">
+            <h3>优先级评分</h3>
+            <div class="score-bar">
+              <div class="score-circle">
+                <span id="scoreValue">5</span>
+              </div>
+              <div class="score-text">
+                <strong>5/10</strong> - 中等优先级
+                <p id="scoreDescription">请选择需要改进的关键领域</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-item">
+            <h3>关键词</h3>
+            <p id="keywordsResult"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 批量分析标签页 -->
+      <div class="tab-content" id="batch-tab">
+        <div class="input-group">
+          <label for="batchFile">上传文件 (CSV/Excel)</label>
+          <input type="file" id="batchFile" accept=".csv,.xlsx,.xls" class="file-input">
+          <small>支持 CSV 和 Excel 格式，首行应包含表头</small>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="analyzeBatchBtn">批量分析</button>
+        </div>
+
+        <div class="loading" id="batchLoading">
+          <div class="spinner"></div>
+          <p>正在处理文件...</p>
+        </div>
+
+        <div class="error" id="batchError"></div>
+
+        <div class="result" id="batchResult">
+          <div class="result-item">
+            <h3>分析汇总</h3>
+            <p>共分析 <span id="batchCount">0</span> 条投诉</p>
+            <p>平均评分: <span id="batchAvgScore">0</span>/10</p>
+          </div>
+
+          <div class="result-item">
+            <h3>问题类型分布</h3>
+            <ul id="batchTypeDistribution"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 全局状态
+    const state = {
+      apiKey: '',
+      activeTab: 'single'
+    };
+
+    // DOM 元素
+    const elements = {
+      apiKeyInput: document.getElementById('apiKey'),
+      tabs: document.querySelectorAll('.tab-btn'),
+      singleTab: document.getElementById('single-tab'),
+      batchTab: document.getElementById('batch-tab'),
+      complaintInput: document.getElementById('complaintInput'),
+      analyzeBtn: document.getElementById('analyzeBtn'),
+      clearBtn: document.getElementById('clearBtn'),
+      loading: document.getElementById('loading'),
+      errorMsg: document.getElementById('errorMsg'),
+      result: document.getElementById('result'),
+      intentResult: document.getElementById('intentResult'),
+      touchpointsResult: document.getElementById('touchpointsResult'),
+      primaryType: document.getElementById('primaryType'),
+      secondaryTypes: document.getElementById('secondaryTypes'),
+      actionableItemsResult: document.getElementById('actionableItemsResult'),
+      scoreValue: document.getElementById('scoreValue'),
+      scoreDescription: document.getElementById('scoreDescription'),
+      keywordsResult: document.getElementById('keywordsResult'),
+      batchFile: document.getElementById('batchFile'),
+      analyzeBatchBtn: document.getElementById('analyzeBatchBtn'),
+      batchLoading: document.getElementById('batchLoading'),
+      batchError: document.getElementById('batchError'),
+      batchResult: document.getElementById('batchResult'),
+      batchCount: document.getElementById('batchCount'),
+      batchAvgScore: document.getElementById('batchAvgScore'),
+      batchTypeDistribution: document.getElementById('batchTypeDistribution')
+    };
+
+    // 切换标签页
+    function switchTab(tab) {
+      state.activeTab = tab;
+      elements.tabs.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      elements.singleTab.classList.toggle('active', tab === 'single');
+      elements.batchTab.classList.toggle('active', tab === 'batch');
+    }
+
+    // 保存 API Key
+    function saveApiKey() {
+      state.apiKey = elements.apiKeyInput.value.trim();
+    }
+
+    // 重置表单
+    function resetForm() {
+      elements.complaintInput.value = '';
+      elements.errorMsg.classList.remove('active');
+      elements.result.classList.remove('active');
+    }
+
+    // 显示错误
+    function showError(message) {
+      elements.errorMsg.textContent = message;
+      elements.errorMsg.classList.add('active');
+      setTimeout(() => {
+        elements.errorMsg.classList.remove('active');
+      }, 5000);
+    }
+
+    // 显示单条结果
+    function showResult(data) {
+      elements.intentResult.textContent = data.realIntent || '无';
+      elements.primaryType.textContent = data.problemType?.primary || '未知';
+      elements.secondaryTypes.textContent = (data.problemType?.secondary || []).join(', ');
+      elements.scoreValue.textContent = data.impactScore || 5;
+
+      // 触点
+      const touchpoints = data.serviceTouchpoints || [];
+      elements.touchpointsResult.innerHTML = touchpoints
+        .map(t => `<li>${t}</li>`)
+        .join('');
+
+      // 改进项
+      const items = data.actionableItems || [];
+      elements.actionableItemsResult.innerHTML = items
+        .map((item, i) => `<li>[${item.priority || '中'}] ${item.item || ''}${item.reason ? ` - ${item.reason}` : ''}</li>`)
+        .join('');
+
+      // 关键词
+      const keywords = data.keywords || [];
+      elements.keywordsResult.textContent = keywords.join(', ');
+
+      // 描述
+      const score = data.impactScore || 5;
+      const descriptions = {
+        10: '极高优先级 - 需立即处理',
+        8: '高优先级 - 应尽快改进',
+        6: '中等优先级 - 计划改进',
+        4: '低优先级 - 观察跟进',
+        1: '极低优先级 - 可暂缓'
+      };
+      elements.scoreDescription.textContent = descriptions[Math.round(score)] || '中等优先级';
+
+      elements.result.classList.add('active');
+    }
+
+    // 分析单条投诉
+    async function analyzeComplaint() {
+      saveApiKey();
+
+      const content = elements.complaintInput.value.trim();
+      if (!content) {
+        showError('请输入投诉内容');
+        return;
+      }
+
+      if (!state.apiKey) {
+        showError('请先输入 API Key');
+        return;
+      }
+
+      resetForm();
+      elements.loading.classList.add('active');
+
+      try {
+        const response = await fetch('http://localhost:3000/analyze', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-API-Key': state.apiKey
+          },
+          body: JSON.stringify({
+            content: content,
+            options: {
+              temperature: 0.3
+            }
+          })
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error || '分析失败');
+        }
+
+        const data = await response.json();
+        if (data.success) {
+          showResult(data.data);
+        } else {
+          throw new Error(data.error || '分析失败');
+        }
+      } catch (error) {
+        showError(error.message);
+      } finally {
+        elements.loading.classList.remove('active');
+      }
+    }
+
+    // 清空输入
+    function clearInput() {
+      elements.complaintInput.value = '';
+      elements.result.classList.remove('active');
+      elements.errorMsg.classList.remove('active');
+    }
+
+    // 初始化事件监听
+    elements.tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    elements.analyzeBtn.addEventListener('click', analyzeComplaint);
+    elements.clearBtn.addEventListener('click', clearInput);
+
+    // 禁用按钮状态
+    function updateButtonState() {
+      elements.analyzeBtn.disabled = !state.apiKey;
+    }
+
+    elements.apiKeyInput.addEventListener('input', () => {
+      updateButtonState();
+    });
+
+    updateButtonState();
+
+    // 打印示例
+    console.log('患者投诉信号增强器 Web 界面已加载');
+    console.log('请在 API Key 输入框中填入您的密钥后开始使用');
+  </script>
+</body>
+</html>

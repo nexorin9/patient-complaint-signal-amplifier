@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+out/
+.next/
+.nuxt/
+
+# Cache
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+.python-version
+
+# Logs - delete all log files
+*.log
+
+# Delete this file
+logs/
+
+# Data - keep required data directories but exclude generated files
+data/
+!data/README.md
+!data/example_output.md
+data/*.csv
+data/*.xlsx
+data/*.xls
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# IDE
+.project
+.settings/
+*.sublime-*
+
+# Score.json - round metadata
+score.json
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Debug
+# Note: README.md, README_EN.md, docs/*.md are required and should not be excluded
+# Only exclude temporary markdown files
+*.temp.md
+!README.md
+!README_EN.md

@@ -1,0 +1,54 @@
+{
+  "name": "patient-complaint-signal-amplifier",
+  "version": "1.0.0",
+  "description": "用 LLM 从患者投诉文本自动提取原始意图，生成可执行的改进清单，帮助医院提高投诉处理效率和服务质量。",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "complaint-amplifier": "./bin/cli.js"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint . --ext .js",
+    "format": "prettier --write \"**/*.js\"",
+    "check": "npm run lint && npm run format -- --check .",
+    "build": "echo 'Build complete - No compilation step required for Node.js application'",
+    "start": "node api/index.js",
+    "docker:build": "docker build -t patient-complaint-amplifier .",
+    "docker:push": "docker push patient-complaint-amplifier",
+    "docker:run": "docker run -p 3000:3000 patient-complaint-amplifier"
+  },
+  "keywords": ["complaint", "ai", "healthcare", "llm", "patient", "service", "quality", "analysis"],
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://github.com/",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.80.0",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "cors": "^2.8.6",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "inquirer": "^13.3.2",
+    "jschardet": "^3.1.4",
+    "openai": "^6.32.0",
+    "puppeteer": "^24.40.0",
+    "winston": "^3.19.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.2",
+    "@eslint/js": "^10.0.1",
+    "babel-jest": "^30.3.0",
+    "eslint": "^10.1.0",
+    "jest": "^30.3.0",
+    "prettier": "^3.8.1",
+    "supertest": "^7.2.2"
+  }
+}
